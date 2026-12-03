@@ -13,6 +13,7 @@
 <link rel="preload" href="fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/faces.css">
 <link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="master.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -289,7 +290,7 @@
   <div class="wrap ft__in">
     <p class="logo logo--ft"><svg aria-hidden="true"><use href="#cherry"/></svg><span>Лакомое счастье</span></p>
     <p>Торты и бенто на заказ в Саратове и Энгельсе. Кондитер Анастасия Козлова.</p>
-    <p><a href="tel:+79873864111">+7 987 386-41-11</a> · <a href="https://vk.ru/tort.zefir_saratov" target="_blank" rel="noopener">Группа ВКонтакте</a></p>
+    <p><a href="tel:+79873864111">+7 987 386-41-11</a> · <a href="https://vk.ru/tort.zefir_saratov" target="_blank" rel="noopener">Группа ВКонтакте</a><br><a class="master-open" id="master-open" href="?master">Вход для мастера</a></p>
   </div>
 </footer>
 
@@ -312,6 +313,8 @@
 </dialog>
 
 <script>document.write('<script src="data.js?t=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
-<script src="app.js?v=1"></script>
+<script src="content.js"></script>
+<script src="app.js?v=2"></script>
+<script type="module" src="master.js"></script>
 </body>
 </html>
