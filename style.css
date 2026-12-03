@@ -68,7 +68,7 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0}
 
 /* perks */
 .perks{background:var(--white);padding:34px 0 10px}
-.perks__in{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 auto}
+.perks__in{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 auto}
 .perks li{display:grid;grid-template-columns:48px 1fr;column-gap:14px;align-items:start;background:var(--cream);border:2px dashed #ffc4d5;border-radius:var(--r);padding:16px}
 .perks svg{width:48px;height:48px;grid-row:span 2}
 .perks b{font:700 16.5px/1.25 Rubik,sans-serif}
@@ -178,7 +178,7 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0}
 .facts b{display:block;font:800 21px Rubik,sans-serif;color:var(--cherry)}
 
 /* steps */
-.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
 .steps li{position:relative;background:var(--cream);border-radius:var(--r);padding:56px 18px 20px;counter-increment:s;display:flex;flex-direction:column;gap:6px}
 .steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font:800 17px/34px Rubik,sans-serif;text-align:center}
 .steps b{font:700 17px/1.25 Rubik,sans-serif}
@@ -292,7 +292,6 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0}
   .nav{display:none}
   .hd__tel{margin-left:auto}
   .grid{grid-template-columns:repeat(3,1fr)}
-  .perks__in{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
@@ -328,6 +327,7 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0}
   .tag{left:auto;right:-40%;top:auto;bottom:30%;display:none}
   .arch__bow{width:110px;height:56px;left:-26px;bottom:calc(22% - 18px)}
   .perks__in{grid-template-columns:1fr 1fr;gap:10px}
+  .perks li:last-child{grid-column:1/-1}
   .perks li{grid-template-columns:1fr;padding:13px}
   .perks svg{width:40px;height:40px;grid-row:auto;margin-bottom:6px}
   .perks b{font-size:15px}
