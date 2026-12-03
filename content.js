@@ -51,6 +51,12 @@ const siteContent = (() => {
     }
   }
 
+  // Keep the existing editor keys when adding the MAX contact.
+  const maxContact = document.getElementById("max-contact");
+  const maxUrl = maxContact.getAttribute("href");
+  destinations.delete(maxUrl);
+  destinations.set(maxUrl, [maxContact]);
+
   for (const [href, anchors] of destinations) {
     const phone = href.startsWith('tel:');
     const key = phone ? 'phone' : 'url-' + fields.links.length;
