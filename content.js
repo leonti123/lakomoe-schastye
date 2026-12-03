@@ -25,6 +25,8 @@ const siteContent = (() => {
       if (!raw.trim() || parent.closest('#gwrite,#master-open,#kmore,#gopen,#form [type="submit"]')) continue;
       if (parent.closest('a[href^="tel:"]') && raw.includes('+7')) continue;
       if (parent.matches('option') && !parent.hasAttribute('value')) parent.value = raw.trim();
+      // Preserve draft keys after retiring two contact labels.
+      if (prefix === 'zakaz' && i === 29) i += 2;
       const textNode = node;
       bind('texts', prefix + '-' + i++, title, '', raw.trim(), value => {
         textNode.nodeValue = raw.replace(/\S[\s\S]*\S|\S/, () => value);
@@ -59,7 +61,9 @@ const siteContent = (() => {
 
   for (const [href, anchors] of destinations) {
     const phone = href.startsWith('tel:');
-    const key = phone ? 'phone' : 'url-' + fields.links.length;
+    // url-5 belonged to a retired contact.
+    const index = fields.links.length;
+    const key = phone ? 'phone' : 'url-' + (index >= 5 ? index + 1 : index);
     const label = phone ? 'Телефон во всех разделах' : anchors[0].textContent.trim();
     bind('links', key, 'Контакты', label, phone ? anchors[0].textContent.trim() : href, value => {
       for (const anchor of anchors) {
