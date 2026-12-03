@@ -155,11 +155,10 @@ function calc() {
     $("#cout").textContent = text("calcUnavailable");
     return {n};
   }
-  const cake = Math.round(kg * f.p / 10) * 10, box = 300, pr = $("#cprint").checked ? 350 : 0;
-  const total = cake + box + pr;
+  const total = Math.round(kg * f.p / 10) * 10, pr = $("#cprint").checked;
   const kgT = kg.toLocaleString("ru-RU");
-  const summary = text("cakeSummary", {вес:kgT, гости:n, торт:rub(cake), коробка:rub(box),
-    печать:pr ? text("print", {цена:rub(pr)}) : "", декор:$("#cberry").checked ? text("berries") : ""});
+  const summary = text("cakeSummary", {вес:kgT, гости:n, торт:rub(total),
+    печать:pr ? text("print") : "", декор:$("#cberry").checked ? text("berries") : ""});
   $("#cout").innerHTML = `<b>≈ ${rub(total)}</b>${h(summary)}`;
   calcText = text("cakeOrder", {вес:kgT, гости:n, начинка:f.n, печать:pr ? text("printOrder") : "",
     декор:$("#cberry").checked ? text("decorOrder") : "", цена:rub(total)});
