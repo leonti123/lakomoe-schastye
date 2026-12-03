@@ -1,4 +1,4 @@
-const MASTER_URL = '';
+const MASTER_URL = 'https://script.google.com/macros/s/AKfycbyXy4YQte5_djgAnixRT4q5qXJL5CPQPS8m7z7KPzItlav5MI4P2TYmdjMWwaGVhi55/exec';
 const categories = {bento:'Бенто', cake:'Торты', set:'Наборы и десерты'};
 const sections = {
   cat:'Товары каталога', fills:'Начинки и цены за кг', sizes:'Размеры бенто',
