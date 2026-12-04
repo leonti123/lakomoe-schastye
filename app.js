@@ -184,7 +184,7 @@ function renderFaq() {
   $("#faqs").innerHTML = D.faq.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${h(f.q)}</summary><p>${h(f.a)}</p></details>`).join("");
 }
 /* ---------- lead form ---------- */
-const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+const LEAD_URL = "https://script.google.com/macros/s/AKfycbxOTnoSPq6odHByTpwGDF_2Yn3mfxswM_SDJHWbMLEnMAQLEWBN5xzPEe0-olVtml1k0g/exec";
 const form = $("#form"), sent = $("#sent"), failed = $("#failed"), sendBtn = form.querySelector('[type="submit"]');
 form.addEventListener("input", e => { if (e.target.setCustomValidity) e.target.setCustomValidity(""); sent.hidden = failed.hidden = true; });
 form.addEventListener("submit", async e => {
@@ -196,8 +196,8 @@ form.addEventListener("submit", async e => {
   const clean = s => s.trim().replace(/\s*\n\s*/g, "; ");
   const comment = clean(f.comment.value);
   const order = [...cart.values()].join("; ");
-  const details = ["Макет lakomoe-schastye", "что: " + (order || f.what.selectedOptions[0].textContent), f.when.value.trim() && "когда: " + clean(f.when.value), f.filling.value.trim() && "начинка: " + clean(f.filling.value), f.text.value.trim() && "надпись: " + clean(f.text.value), "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
-  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
+  const details = ["Сайт Лакомое Счастье", "что: " + (order || f.what.selectedOptions[0].textContent), f.when.value.trim() && "когда: " + clean(f.when.value), f.filling.value.trim() && "начинка: " + clean(f.filling.value), f.text.value.trim() && "надпись: " + clean(f.text.value), "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
+  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, "").replace(/^(\d{10})$/, "7$1"), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = text("sending"); sent.hidden = failed.hidden = true;
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
