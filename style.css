@@ -94,6 +94,15 @@ h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.12;margin:0}
 .tabs button i{font-style:normal;font-size:13px;background:var(--blush);color:var(--cherry);border-radius:99px;padding:2px 8px;margin-left:4px}
 .tabs button[aria-selected=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
 .tabs button[aria-selected=true] i{background:#fff}
+.ksearch{position:relative;display:flex;align-items:center;max-width:520px;margin:-8px 0 24px;color:var(--muted)}
+.ksearch svg{position:absolute;left:16px;width:20px;height:20px;pointer-events:none}
+.ksearch input{width:100%;font:400 16px Rubik,sans-serif;color:var(--choc);padding:12px 44px 12px 46px;border:2px solid var(--line);border-radius:999px;background:#fff;-webkit-appearance:none;appearance:none}
+.ksearch input:focus{outline:none;border-color:var(--pink)}
+.ksearch input::-webkit-search-cancel-button{display:none}
+.ksearch button{position:absolute;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:var(--blush);color:var(--cherry);font:700 20px/1 Rubik,sans-serif;cursor:pointer}
+.tabs.is-off button{opacity:.45}
+.knone{margin:0 0 20px;color:var(--muted)}
+.knone a{color:var(--cherry);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{display:flex;flex-direction:column;text-align:left;background:#fff;border:0;padding:0;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh2);cursor:pointer;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-5px);box-shadow:var(--sh)}

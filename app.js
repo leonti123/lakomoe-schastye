@@ -22,8 +22,15 @@ $("#blist").addEventListener("click", e => { const b = e.target.closest("button"
 const price = x => x.p ? (x.u === "кг" ? text("from") + " " + rub(x.p) + "/кг" : x.u ? rub(x.p) + "/" + x.u : rub(x.p)) : text("quote");
 let kc = "bento", kn = 12;
 const kgrid = $("#kgrid"), kmore = $("#kmore");
+const norm = t => String(t || "").toLowerCase().replace(/ё/g, "е");
+let kq = "";
 function renderCat() {
-  const list = D.cat.filter(x => x.c === kc);
+  const words = norm(kq).split(/\s+/).filter(Boolean);
+  const list = words.length
+    ? D.cat.filter(x => { const t = norm(x.n + " " + x.w + " " + x.d + " " + text(x.c)); return words.every(w => t.includes(w)); })
+    : D.cat.filter(x => x.c === kc);
+  $("#ktabs").classList.toggle("is-off", !!words.length);
+  $("#knone").hidden = !words.length || list.length > 0;
   kgrid.innerHTML = list.slice(0, kn).map(x => `<button class="card" type="button" data-id="${h(x.id)}">
     <span class="ph"><img src="${h(photoSrc(x.i[0]))}" alt="${h(text(x.c) + " " + x.n)}" loading="lazy" width="560" height="700"></span>
     <span class="tx"><span class="nm">${h(x.n)}</span><span class="mt">${h(x.w)}</span><span class="pr">${h(price(x))}<small>${h(text("details"))}</small></span></span></button>`).join("");
@@ -33,10 +40,14 @@ function renderCat() {
 $("#ktabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   kc = b.dataset.c; kn = 12;
+  if (kq) { kqIn.value = kq = ""; kqX.hidden = true; }
   $$("#ktabs button").forEach(x => x.setAttribute("aria-selected", x === b));
   renderCat();
 });
 kmore.addEventListener("click", () => { kn += 12; renderCat(); });
+const kqIn = $("#kq"), kqX = $("#kqx");
+kqIn.addEventListener("input", () => { kq = kqIn.value; kn = 12; kqX.hidden = !kq; renderCat(); });
+kqX.addEventListener("click", () => { kqIn.value = kq = ""; kn = 12; kqX.hidden = true; renderCat(); kqIn.focus(); });
 
 /* ---------- item dialog ---------- */
 const dlg = $("#dlg"); let cur = null;
